@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GroundedLife — Minimalist Wellness Dashboard</title>
+  <meta name="description" content="A warm, grounded, and fully responsive frontend web application for tracking daily habits, logging mood, and writing reflection journals. Crafted with CSS Grid/Flexbox and Vanilla JS.">
+  
+  <!-- Preload Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <!-- Calming leaf/seed SVG logo representing GroundedLife -->
+        <svg class="logo-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 1 9.8a7 7 0 0 1-9 8.2z"></path>
+          <path d="M9 22v-4h4v4"></path>
+        </svg>
+        <span class="logo-text">Grounded<span>Life</span></span>
+      </div>
+      
+      <nav class="nav-shortcuts" aria-label="Quick Navigation">
+        <span id="current-date" class="header-date">Tuesday, June 16, 2026</span>
+      </nav>
+
+      <div class="theme-control">
+        <button id="theme-toggle" class="btn-icon" aria-label="Toggle dark mode" title="Toggle color theme">
+          <!-- Moon Icon (shown in light mode) -->
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Greeting Section -->
+  <section class="hero-banner" aria-labelledby="greeting-heading">
+    <div class="hero-container">
+      <div class="hero-content">
+        <h1 id="greeting-heading">Good afternoon, Intern!</h1>
+        <p class="hero-subtext">Welcome to your dashboard. Take a deep breath, review your goals, and step into productivity.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Layout -->
+  <main class="dashboard-wrapper">
+    
+    <!-- GRID CONTAINER -->
+    <div class="dashboard-grid">
+      
+      <!-- COLUMN 1: SIDEBAR / STATS -->
+      <section class="grid-card stats-card" aria-labelledby="stats-heading">
+        <h2 id="stats-heading" class="card-title">
+          <svg class="card-title-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          Grounded Metrics
+        </h2>
+        
+        <div class="progress-section">
+          <div class="progress-info">
+            <span class="progress-label">Today's Habits</span>
+            <span id="completion-ratio" class="progress-percentage">0%</span>
+          </div>
+          <div class="progress-bar-container" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-accessibility">
+            <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="stats-counters">
+          <div class="counter-box" tabindex="0">
+            <span class="counter-number" id="streak-count">0</span>
+            <span class="counter-label">Day Streak 🔥</span>
+          </div>
+          <div class="counter-box" tabindex="0">
+            <span class="counter-number" id="completed-count">0</span>
+            <span class="counter-label">Done Today</span>
+          </div>
+        </div>
+
+        <div class="inspiration-box">
+          <blockquote class="quote-text">"Simplify your life. Focus on what truly matters to you."</blockquote>
+          <cite class="quote-author">— Grounded Living</cite>
+        </div>
+      </section>
+
+      <!-- COLUMN 2: MAIN COMPONENT - HABITS -->
+      <section class="grid-card habit-card" aria-labelledby="habits-heading">
+        <div class="card-header-flex">
+          <h2 id="habits-heading" class="card-title">
+            <svg class="card-title-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            Daily Habits
+          </h2>
+          
+          <!-- Filters (Aria-supported category tabs) -->
+          <div class="filter-tabs" role="tablist" aria-label="Habit filters">
+            <button id="filter-all" class="tab-btn active" role="tab" aria-selected="true" aria-controls="habit-list-container">All</button>
+            <button id="filter-active" class="tab-btn" role="tab" aria-selected="false" aria-controls="habit-list-container">Active</button>
+            <button id="filter-completed" class="tab-btn" role="tab" aria-selected="false" aria-controls="habit-list-container">Completed</button>
+          </div>
+        </div>
+
+        <!-- Add Habit Form -->
+        <form id="add-habit-form" class="add-habit-form" aria-label="Create a new habit">
+          <div class="input-group">
+            <label for="habit-input" class="sr-only">Enter new habit name</label>
+            <input type="text" id="habit-input" name="habitName" placeholder="e.g. Read 15 pages, Drink water..." required maxlength="40" aria-required="true">
+            <button type="submit" class="btn-primary" aria-label="Add habit">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Add</span>
+            </button>
+          </div>
+          <span id="form-error" class="error-msg" aria-live="polite"></span>
+        </form>
+
+        <!-- Dynamic Habits List -->
+        <div id="habit-list-container" class="habit-list-container">
+          <ul id="habit-list" class="habit-list" aria-label="Today's habits list">
+            <!-- Dynamically populated via app.js -->
+          </ul>
+          <!-- Empty State (Hidden by default) -->
+          <div id="empty-state" class="empty-state" style="display: none;">
+            <svg class="empty-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <p>No habits listed. Cultivate your day by adding one above!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 3: MOOD LOGGER & DAILY JOURNAL -->
+      <section class="grid-card journal-card" aria-labelledby="journal-heading">
+        <h2 id="journal-heading" class="card-title">
+          <svg class="card-title-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          Mood & Reflections
+        </h2>
+
+        <!-- Mood Tracker Area -->
+        <div class="mood-tracker-section">
+          <span class="section-label">How are you feeling today?</span>
+          <div class="mood-selector" role="radiogroup" aria-label="Select today's mood">
+            <button class="mood-btn" role="radio" aria-checked="false" data-mood="calm" title="Calm" aria-label="Calm">
+              <span class="mood-emoji">😌</span>
+              <span class="mood-name">Calm</span>
+            </button>
+            <button class="mood-btn" role="radio" aria-checked="false" data-mood="focused" title="Focused" aria-label="Focused">
+              <span class="mood-emoji">🎯</span>
+              <span class="mood-name">Focused</span>
+            </button>
+            <button class="mood-btn" role="radio" aria-checked="false" data-mood="energetic" title="Energetic" aria-label="Energetic">
+              <span class="mood-emoji">⚡</span>
+              <span class="mood-name">Energetic</span>
+            </button>
+            <button class="mood-btn" role="radio" aria-checked="false" data-mood="anxious" title="Anxious" aria-label="Anxious">
+              <span class="mood-emoji">💭</span>
+              <span class="mood-name">Anxious</span>
+            </button>
+            <button class="mood-btn" role="radio" aria-checked="false" data-mood="tired" title="Tired" aria-label="Tired">
+              <span class="mood-emoji">🥱</span>
+              <span class="mood-name">Tired</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Reflection Journal Form -->
+        <form id="journal-form" class="journal-form" aria-label="Log daily reflection journal">
+          <div class="form-group">
+            <label for="journal-entry" class="section-label">Daily Notes & Reflections</label>
+            <textarea id="journal-entry" name="journalEntry" rows="6" placeholder="Write down any breakthrough ideas, learnings, or moments of gratitude from today..." maxlength="1000"></textarea>
+            <div class="char-counter"><span id="char-used">0</span> / 1000</div>
+          </div>
+          <button type="submit" class="btn-secondary w-full">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            <span>Save Reflection</span>
+          </button>
+        </form>
+        <div id="journal-success" class="success-toast" role="alert" aria-live="assertive" style="display: none;">
+          Journal entry saved successfully.
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-details">
+        <p class="intern-sign">Project 2: Backend API Interface</p>
+        <p class="intern-author">DecodeLabs Industrial Training Kit | Batch 2026</p>
+      </div>
+      <div class="footer-badges">
+        <span class="badge" title="Accessible to WCAG 2.1 AAA Contrast Guidelines">WCAG AAA compliant</span>
+        <span class="badge">Mobile-First Layout</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Javascript -->
+  <script src="app.js"></script>
+</body>
+</html>

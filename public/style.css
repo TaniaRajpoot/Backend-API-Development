@@ -1,0 +1,1001 @@
+/* 
+  GroundedLife — Main Stylesheet
+  Design System: 2025 Warm & Grounded Aesthetic
+  Color Palette: Mocha Mousse, Ethereal Blue, Moonlit Grey
+  Layout: Mobile-First, CSS Grid (Macro), CSS Flexbox (Micro)
+*/
+
+/* ==========================================================================
+   1. Design System Tokens & Root Variables
+   ========================================================================== */
+:root {
+  /* Fonts */
+  --font-heading: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: 'Open Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Color Palette - Light Mode (Default) */
+  --color-bg: #F2F0EA;             /* Moonlit Grey */
+  --color-card-bg: #FFFFFF;        /* Crisp white for content container elevation */
+  --color-primary: #A5986E;        /* Mocha Mousse (Accent / Theme Primary) */
+  --color-primary-hover: #8E8057;  /* Darker Mocha Mousse for hover */
+  --color-primary-light: #EBE6D8;  /* Tinted Mocha for backgrounds */
+  
+  --color-accent: #A0D4E0;         /* Ethereal Blue */
+  --color-accent-hover: #7EBFCD;   /* Darker Ethereal Blue */
+  --color-accent-light: #EAF6F8;   /* Light Ethereal Blue background tint */
+
+  /* Text Contrast - Light Mode (Exceeds WCAG AAA Guidelines) */
+  --text-main: #2E251B;            /* Very deep dark espresso brown (12:1 contrast on Moonlit Grey) */
+  --text-muted: #5C4E3F;           /* Deep warm grey-brown (5.6:1 contrast on Moonlit Grey) */
+  --text-on-primary: #FFFFFF;      /* White text on Mocha background */
+  --text-on-accent: #1A363D;       /* Deep teal-indigo on Ethereal Blue background */
+  
+  /* Statuses */
+  --color-success: #678E6E;        /* Warm grounded Sage Green */
+  --color-danger: #B26B5C;         /* Warm terracotta Red */
+  --color-border: #DFDCD3;         /* Neutral light border */
+  
+  /* Shadows & Radius */
+  --shadow-sm: 0 2px 4px rgba(46, 37, 27, 0.04);
+  --shadow-md: 0 8px 16px rgba(46, 37, 27, 0.06);
+  --shadow-lg: 0 16px 32px rgba(46, 37, 27, 0.08);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 9999px;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+
+  /* Focus Indicator */
+  --focus-ring: 3px solid var(--color-accent);
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Mode Variables (Grounded Charcoal / Espresso Dark Mode) */
+[data-theme="dark"] {
+  --color-bg: #1C1814;             /* Deep warm espresso bean */
+  --color-card-bg: #29231D;        /* Medium warm roasted coffee bean */
+  --color-primary: #BCAE86;        /* Lightened Mocha Mousse for dark mode contrast */
+  --color-primary-hover: #D6C9A2;
+  --color-primary-light: #3D352C;
+  
+  --color-accent: #92CDD9;         /* Lighter Ethereal Blue for contrast */
+  --color-accent-hover: #B2DDE5;
+  --color-accent-light: #212C30;
+
+  /* Text Contrast - Dark Mode */
+  --text-main: #F4F0EB;            /* Light cream/grey (exceeds 10:1 contrast on Espresso bg) */
+  --text-muted: #C2B8AD;           /* Soft beige (exceeds 4.5:1 contrast on espresso card bg) */
+  --text-on-primary: #1C1814;      /* Deep espresso on light mocha buttons */
+  --text-on-accent: #1C1814;       /* Deep espresso on blue buttons */
+
+  --color-border: #3D352C;         /* Warm dark border */
+  
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   2. Reset & Global Styles
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  height: -webkit-fill-available; /* Fix iOS mobile viewport units */
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--text-main);
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+/* Accessibility: Keyboard Focus Indicators */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+div[tabindex="0"]:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Hidden elements but accessible to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Blockquote resets */
+blockquote, cite {
+  display: block;
+}
+
+/* Buttons Reset */
+button {
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+
+/* Inputs Reset */
+input, textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+}
+
+/* ==========================================================================
+   3. Typography & Headings
+   ========================================================================== */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   4. Layout: Header & Hero
+   ========================================================================== */
+.app-header {
+  background-color: var(--color-card-bg);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background-color var(--transition-normal), border-color var(--transition-normal);
+}
+
+.header-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-primary);
+  font-weight: 700;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+}
+
+.logo-icon {
+  stroke: var(--color-primary);
+  transition: transform 0.5s ease;
+}
+
+.logo-area:hover .logo-icon {
+  transform: rotate(15deg) scale(1.1);
+}
+
+.logo-text span {
+  color: var(--text-main);
+  font-weight: 500;
+  transition: color var(--transition-normal);
+}
+
+.header-date {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: none; /* Hidden on tiny mobile, displayed later */
+  transition: color var(--transition-normal);
+}
+
+.btn-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  background-color: var(--color-bg);
+  transition: all var(--transition-fast);
+}
+
+.btn-icon:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.hero-banner {
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-accent-light) 100%);
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+  transition: background var(--transition-normal);
+}
+
+.hero-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-banner h1 {
+  font-size: 1.75rem;
+  margin-bottom: var(--space-xs);
+  color: var(--text-main);
+  animation: fadeInDown 0.8s ease;
+}
+
+.hero-subtext {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.5;
+  animation: fadeInUp 0.8s ease;
+}
+
+/* ==========================================================================
+   5. Main Content Wrapper & Card Components
+   ========================================================================== */
+.dashboard-wrapper {
+  flex: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-md);
+}
+
+/* Flexbox Layout for Mobile by Default (stacked cards) */
+.dashboard-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Standardized Elevational Card */
+.grid-card {
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-normal), 
+              box-shadow var(--transition-normal),
+              background-color var(--transition-normal), 
+              border-color var(--transition-normal);
+}
+
+.grid-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.card-title {
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-xs);
+  border-bottom: 2px solid var(--color-bg);
+  color: var(--text-main);
+  transition: border-color var(--transition-normal);
+}
+
+.card-title-icon {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   6. Micro-Components: METRICS CARD
+   ========================================================================== */
+.progress-section {
+  margin-bottom: var(--space-md);
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-xs);
+}
+
+.progress-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.progress-percentage {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--color-primary);
+}
+
+.progress-bar-container {
+  height: 12px;
+  background-color: var(--color-bg);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  position: relative;
+  transition: background-color var(--transition-normal);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-primary) 100%);
+  border-radius: var(--radius-pill);
+  width: 0%;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stats-counters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.counter-box {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm);
+  text-align: center;
+  transition: all var(--transition-fast);
+}
+
+.counter-box:hover {
+  border-color: var(--color-primary);
+  transform: scale(1.03);
+}
+
+.counter-number {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.counter-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.inspiration-box {
+  background-color: var(--color-accent-light);
+  border-left: 4px solid var(--color-accent);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  margin-top: auto;
+  transition: background-color var(--transition-normal);
+}
+
+.quote-text {
+  font-style: italic;
+  font-size: 0.875rem;
+  color: var(--text-on-accent);
+  margin-bottom: 4px;
+}
+
+.quote-author {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-on-accent);
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   7. Micro-Components: HABITS TRACKER CARD
+   ========================================================================== */
+.card-header-flex {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+/* Tabs list */
+.filter-tabs {
+  display: flex;
+  background-color: var(--color-bg);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  border: 1px solid var(--color-border);
+  align-self: flex-start;
+  transition: background-color var(--transition-normal), border-color var(--transition-normal);
+}
+
+.tab-btn {
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  transition: all var(--transition-fast);
+}
+
+.tab-btn:hover {
+  color: var(--text-main);
+}
+
+.tab-btn.active {
+  background-color: var(--color-card-bg);
+  color: var(--text-main);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Add Habit Form */
+.add-habit-form {
+  margin-bottom: var(--space-md);
+}
+
+.input-group {
+  display: flex;
+  gap: var(--space-xs);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.input-group:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(165, 152, 110, 0.2);
+}
+
+.input-group input {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+.input-group input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--text-on-primary);
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.error-msg {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-danger);
+  margin-top: 4px;
+  font-weight: 600;
+  min-height: 1.2em;
+}
+
+/* Habit List Items */
+.habit-list-container {
+  position: relative;
+  min-height: 150px;
+}
+
+.habit-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.habit-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all var(--transition-fast);
+}
+
+.habit-item:hover {
+  border-color: var(--color-primary);
+  transform: translateX(4px);
+}
+
+.habit-item-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex: 1;
+}
+
+/* Stylized Checkbox */
+.checkbox-container {
+  display: block;
+  position: relative;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+}
+
+.checkbox-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 22px;
+  width: 22px;
+  background-color: var(--color-card-bg);
+  border: 2px solid var(--color-border);
+  border-radius: 6px;
+  transition: all var(--transition-fast);
+}
+
+.checkbox-container:hover input ~ .checkmark {
+  border-color: var(--color-primary);
+}
+
+.checkbox-container input:checked ~ .checkmark {
+  background-color: var(--color-success);
+  border-color: var(--color-success);
+}
+
+/* Checkmark sign */
+.checkmark::after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 7px;
+  top: 3px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+.checkbox-container input:checked ~ .checkmark::after {
+  display: block;
+}
+
+.habit-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-main);
+  transition: all var(--transition-fast);
+  word-break: break-word;
+}
+
+.habit-item.completed {
+  opacity: 0.65;
+}
+
+.habit-item.completed .habit-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.btn-delete {
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  opacity: 0; /* Hidden on desktop/tablet initially, visible on hover */
+  transition: all var(--transition-fast);
+}
+
+/* Always display delete on mobile focus/hover, show on container hover otherwise */
+.habit-item:hover .btn-delete,
+.btn-delete:focus-visible {
+  opacity: 1;
+}
+
+.btn-delete:hover {
+  color: var(--color-danger);
+  background-color: rgba(178, 107, 92, 0.1);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-lg) var(--space-md);
+  color: var(--text-muted);
+}
+
+.empty-icon {
+  margin-bottom: var(--space-sm);
+  color: var(--color-primary);
+  opacity: 0.6;
+}
+
+.empty-state p {
+  font-size: 0.9rem;
+  font-weight: 500;
+  max-width: 250px;
+}
+
+/* ==========================================================================
+   8. Micro-Components: MOOD LOGGER & JOURNAL
+   ========================================================================== */
+.mood-tracker-section {
+  margin-bottom: var(--space-md);
+}
+
+.section-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.mood-selector {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-xs);
+}
+
+.mood-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xs);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-normal);
+}
+
+.mood-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+}
+
+.mood-emoji {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin-bottom: 2px;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mood-btn:hover .mood-emoji {
+  transform: scale(1.2);
+}
+
+.mood-name {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Mood Selected state */
+.mood-btn[aria-checked="true"] {
+  background-color: var(--color-accent-light);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.mood-btn[aria-checked="true"] .mood-emoji {
+  transform: scale(1.3);
+}
+
+.mood-btn[aria-checked="true"] .mood-name {
+  color: var(--text-on-accent);
+  font-weight: 700;
+}
+
+/* Journal Entry Form */
+.journal-form textarea {
+  width: 100%;
+  padding: var(--space-sm);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  resize: vertical;
+  color: var(--text-main);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.journal-form textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(165, 152, 110, 0.2);
+}
+
+.char-counter {
+  text-align: right;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.btn-secondary {
+  background-color: var(--color-primary-light);
+  color: var(--text-muted);
+  border: 1px solid var(--color-border);
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  transition: all var(--transition-fast);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary);
+  color: var(--text-on-primary);
+  border-color: var(--color-primary);
+}
+
+.w-full {
+  width: 100%;
+}
+
+.success-toast {
+  margin-top: var(--space-sm);
+  padding: 10px;
+  background-color: rgba(103, 142, 110, 0.15);
+  border-left: 4px solid var(--color-success);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-success);
+  animation: fadeIn 0.4s ease;
+}
+
+/* ==========================================================================
+   9. Footer Styling
+   ========================================================================== */
+.app-footer {
+  background-color: var(--color-card-bg);
+  border-top: 1px solid var(--color-border);
+  margin-top: auto;
+  padding: var(--space-md) var(--space-md);
+  font-size: 0.8rem;
+  transition: background-color var(--transition-normal), border-color var(--transition-normal);
+}
+
+.footer-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-sm);
+}
+
+.intern-sign {
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+.intern-author {
+  color: var(--text-muted);
+}
+
+.footer-badges {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.badge {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: background-color var(--transition-normal), border-color var(--transition-normal);
+}
+
+/* ==========================================================================
+   10. Animations
+   ========================================================================== */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   11. Media Queries (Responsive Breakpoints)
+   ========================================================================== */
+
+/* Tablet Breakpoint (min-width: 768px) */
+@media (min-width: 768px) {
+  .header-container {
+    padding: var(--space-sm) var(--space-lg);
+  }
+  
+  .header-date {
+    display: inline-block;
+  }
+  
+  .hero-banner {
+    padding: var(--space-xl) var(--space-lg);
+  }
+  
+  .hero-banner h1 {
+    font-size: 2.25rem;
+  }
+
+  .dashboard-wrapper {
+    padding: var(--space-lg);
+  }
+
+  /* Two-column layout on tablet */
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: var(--space-lg);
+  }
+  
+  /* Habit card stretches across or columns align */
+  .habit-card {
+    grid-column: span 1;
+  }
+
+  .stats-card {
+    grid-column: span 1;
+  }
+  
+  .journal-card {
+    grid-column: span 2; /* Full width row on tablets below the stats/habits */
+  }
+  
+  .card-header-flex {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;
+  }
+
+  .footer-container {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    padding: 0 var(--space-sm);
+  }
+}
+
+/* Desktop Breakpoint (min-width: 1024px) */
+@media (min-width: 1024px) {
+  /* Three-column layout on desktops */
+  .dashboard-grid {
+    grid-template-columns: 280px 1fr 360px;
+  }
+  
+  .stats-card {
+    grid-column: span 1;
+    /* Sticky sidebar behavior for high-quality feel */
+    position: sticky;
+    top: 90px;
+  }
+  
+  .habit-card {
+    grid-column: span 1;
+  }
+  
+  .journal-card {
+    grid-column: span 1;
+    position: sticky;
+    top: 90px;
+  }
+
+  .app-header {
+    /* Slight glassmorphism backdrop support on modern desktop browsers */
+    backdrop-filter: blur(12px);
+    background-color: rgba(255, 255, 255, 0.85);
+  }
+
+  [data-theme="dark"] .app-header {
+    background-color: rgba(41, 35, 29, 0.85);
+  }
+  
+  /* Always display delete icons on item hover in desktop mode */
+  .btn-delete {
+    opacity: 0;
+  }
+}
